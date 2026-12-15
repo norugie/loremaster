@@ -20,3 +20,6 @@ data/
 
 # local vault config (points at a real vault); see lorebot.example.yaml
 lorebot.yaml
+
+# eval questions written against a real vault; see evals/example.yaml
+evals/*.local.yaml

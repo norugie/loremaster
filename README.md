@@ -239,9 +239,10 @@ docker compose run --rm app python -m loremaster.retrieve "a question"   # see w
 docker compose run --rm app python -m loremaster.answer "a question"     # answer without Discord
 docker compose run --rm app python -m loremaster.wiki "a question"       # see what the wiki search finds
 docker compose run --rm app python -m loremaster.watcher                 # build or refresh the index
+docker compose run --rm app python -m loremaster.evaluate evals/questions.local.yaml   # run the eval
 ```
 
-The last four read the same `lorebot.yaml` as the bot. The watcher builds the index without starting the bot (no Discord token needed): press Ctrl+C after its first `index sync` line.
+The last five read the same `lorebot.yaml` as the bot. The watcher builds the index without starting the bot (no Discord token needed): press Ctrl+C after its first `index sync` line.
 
 How it's built: see [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -263,4 +264,16 @@ Each measurement had a target set beforehand. Measured on 12 November 2026 on an
 - Questions with no relevant note are answered in 0.0 s, because the model isn't called. That pulls the median down.
 - Server-over-canon answers (target 0.80) have no questions yet. The wiki fallback was added after these measurements and isn't covered by them.
 
-How it was measured: eval scripts ran the question files through the real search and models; GPU memory was sampled with `nvidia-smi` every 200 ms during a full run. The scripts were removed once the targets were met, so they are not in this repo.
+How it was measured: eval scripts ran the question files through the real search and models; GPU memory was sampled with `nvidia-smi` every 200 ms during a full run. Those larger scripts were removed once the targets were met.
+
+### The small eval
+
+One small eval is in the repo: `python -m loremaster.evaluate`. It asks each question in a YAML file through the real search and answer model (the same path as `/lore ask`) and checks three things per question:
+
+- **found:** it answered from the notes, or said "not found" when the vault doesn't cover the question.
+- **note:** the note that holds the answer is listed under the answer.
+- **mentions:** the answer contains the facts you expect (words or phrases, ignoring case).
+
+It prints each answer with PASS or FAIL and what was missing, then the share of questions passing each check and the answer times. It doesn't judge whether an answer adds facts that aren't in the notes: read the printed answers for that.
+
+Write your questions in `evals/questions.local.yaml` (gitignored, since questions contain vault text), following [evals/example.yaml](evals/example.yaml). About ten is enough to start: mostly questions the vault answers, plus a couple it can't. Build the index first (the watcher, above) and have Ollama running.
