@@ -124,7 +124,9 @@ loremaster/
 │       ├── wiki.py               # wiki fallback: search, fetch, clean, rank, cache
 │       ├── answer.py             # steps [7]+[8] prompt, model call
 │       ├── update.py             # /lore update: propose and write; the only writer
+│       ├── evaluate.py           # small eval: real questions through the real models
 │       └── bot.py                # step [5] and the Discord layer
+├── evals/                        # example.yaml; real question files are *.local.yaml (gitignored)
 ├── tests/                        # pytest, one test_*.py per module
 │   └── fixtures/vault/           # tiny made-up vault (no real lore)
 └── data/                         # the index (generated, gitignored)

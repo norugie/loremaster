@@ -1,0 +1,19 @@
+# Example eval questions, written against the made-up test vault
+# (tests/fixtures/vault). Copy this file to evals/questions.local.yaml
+# (gitignored) and write your own questions against your vault.
+#
+# Each question has:
+#   question: what a member would ask with /lore ask
+#   note:     the note (file name without .md) that answers it.
+#             Leave it out when the vault doesn't cover the question:
+#             the bot should then say it couldn't find it.
+#   mentions: facts the answer must contain, ignoring case. A list inside
+#             the list means "any one of these" (e.g. [dawn, sunrise]).
+
+- question: When do ferries leave for the island?
+  note: example-harbor
+  mentions:
+    - [dawn, sunrise]
+
+- question: Who is the harbor master of Example Harbor?
+  # The test vault never names one, so the right answer is "not found".
